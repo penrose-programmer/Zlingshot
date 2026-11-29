@@ -33,8 +33,12 @@ const RESPAWN: String = "Respawn" # Death => Normal
 
 var cooldown_time: float = 0.0
 var launch_dir: Vector2 = Vector2.UP
+var launch_magnitude: float
 
 var target_zoom: float
+
+var mouse_start_pos: Vector2
+var mouse_end_pos: Vector2
 
 func _ready():
 	_init_state_machine()
@@ -90,8 +94,11 @@ func launch_enter():
 	Engine.time_scale = 0.25
 	target_zoom = launch_zoom
 	cooldown_bar.hide()
+	launch_arrow.global_scale = Vector2.ZERO
 	launch_arrow.show()
 	launch_sfx.play()
+	
+	mouse_start_pos = get_viewport().get_mouse_position()
 
 func launch_update(delta: float):
 	velocity.y += gravity * delta
@@ -100,20 +107,29 @@ func launch_update(delta: float):
 		velocity = velocity.bounce(collision.get_normal()) * bounce_strength
 	move_and_slide()
 	
-	var mouse_pos = get_global_mouse_position()
-	launch_anchor.look_at(mouse_pos)
-	launch_dir = (mouse_pos - global_position).normalized()
+	launch_dir = (mouse_start_pos - get_viewport().get_mouse_position()).normalized()
+	launch_anchor.look_at(global_position + launch_dir)
+	
+	launch_magnitude = (mouse_start_pos - get_viewport().get_mouse_position()).length() / 256
+	launch_arrow.global_scale = (Vector2.ONE * launch_magnitude).clamp(Vector2.ZERO, Vector2.ONE)
+	launch_arrow.position.x = absf(launch_magnitude * 256)
+	launch_arrow.position.x = clampf(launch_arrow.position.x, 0, 256)
 	
 	if Input.is_action_just_released("launch"):
 		hsm.dispatch(RELEASE)
 
 func launch_exit():
+	mouse_end_pos = get_viewport().get_mouse_position()
+	launch_dir = (mouse_start_pos - mouse_end_pos).normalized()
+	launch_magnitude = (mouse_start_pos - get_viewport().get_mouse_position()).length() / 300
+	
 	Engine.time_scale = 1.0
 	target_zoom = normal_zoom
 	velocity = launch_dir * launch_power
 	cooldown_bar.show()
+	launch_arrow.global_scale = Vector2.ZERO
 	launch_arrow.hide()
-	release_sfx.play()	
+	release_sfx.play()
 
 func on_hitbox_body_entered(body: Node2D):
 	if body.is_in_group("goal"):

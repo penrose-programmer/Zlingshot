@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bfk21se2f2f0s"]
+
+[ext_resource type="AudioStream" uid="uid://bebbbjg3i5aqv" path="res://assets/level_track.wav" id="1_u6vuv"]
+
+[node name="AudioManager" type="Node" unique_id=821198587]
+
+[node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=350737245]
+stream = ExtResource("1_u6vuv")
+autoplay = true

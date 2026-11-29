@@ -19,6 +19,7 @@ config/icon="uid://cir8mq8mtqe8l"
 
 GameManager="*uid://kthaw43y0guu"
 SceneManager="*uid://bs0j5smcomvq4"
+AudioManager="*uid://bfk21se2f2f0s"
 
 [display]
 
