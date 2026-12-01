@@ -1,0 +1,107 @@
+[gd_scene format=4 uid="uid://5wgnrqa1c5qg"]
+
+[ext_resource type="PackedScene" uid="uid://dia1berynth6c" path="res://scenes/player/player.tscn" id="1_sd2du"]
+[ext_resource type="TileSet" uid="uid://ba2fifkvtjx7s" path="res://tileset/prototype_tileset.tres" id="2_6v45j"]
+[ext_resource type="Texture2D" uid="uid://cccb8gfc08717" path="res://tileset/prototype_tilemap.svg" id="3_ltlq2"]
+[ext_resource type="PackedScene" uid="uid://cwuic51hus84l" path="res://goal.tscn" id="4_6nuwh"]
+[ext_resource type="PackedScene" uid="uid://5rxkrys0fgra" path="res://scenes/spike/spike.tscn" id="5_m2cpo"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hldbq"]
+texture = ExtResource("3_ltlq2")
+texture_region_size = Vector2i(256, 256)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-128, -128, 128, -128, 128, 128, -128, 128)
+0:0/0/physics_layer_0/polygon_0/one_way = true
+
+[sub_resource type="TileSet" id="TileSet_fsnos"]
+tile_size = Vector2i(256, 256)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_hldbq")
+
+[node name="Level9" type="Node2D" unique_id=1322564777]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1608154812]
+offset_left = -33162.0
+offset_top = -26417.0
+offset_right = 56058.0
+offset_bottom = 50524.0
+stretch_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Player" parent="." unique_id=1370682223 instance=ExtResource("1_sd2du")]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1754817044]
+tile_map_data = PackedByteArray("AAD9//3/AAAAAAAAAAD9//7/AAAAAAAAAAD9////AAAAAAAAAAD9/wAAAAAAAAAAAAD9/wEAAAAAAAAAAAD9/wIAAAAAAAAAAAD9/wMAAAAAAAAAAAD+/wMAAAAAAAAAAAD//wMAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAAAAAAAAAAEAAMAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAUAAAAAAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAAAAAAAAAAHAAUAAAAAAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAAAAAAAAAAKAAUAAAAAAAAAAAALAAUAAAAAAAAAAAAMAAUAAAAAAAAAAAAMAAQAAAAAAAAAAAAMAAMAAAAAAAAAAAANAAMAAAAAAAAAAAAOAAMAAAAAAAAAAAAPAAMAAAAAAAAAAAAQAAMAAAAAAAAAAAARAAMAAAAAAAAAAAD9//z/AAAAAAAAAAD+//z/AAAAAAAAAAD///z/AAAAAAAAAAAAAPz/AAAAAAAAAAABAPz/AAAAAAAAAAACAPz/AAAAAAAAAAADAPz/AAAAAAAAAAAEAPz/AAAAAAAAAAAFAPz/AAAAAAAAAAAGAPz/AAAAAAAAAAAHAPz/AAAAAAAAAAAIAPz/AAAAAAAAAAAJAPz/AAAAAAAAAAAKAPz/AAAAAAAAAAALAPz/AAAAAAAAAAAMAPz/AAAAAAAAAAAMAPv/AAAAAAAAAAAMAPr/AAAAAAAAAAANAPr/AAAAAAAAAAAOAPr/AAAAAAAAAAAPAPr/AAAAAAAAAAAQAPr/AAAAAAAAAAARAPr/AAAAAAAAAAASAPr/AAAAAAAAAAATAPr/AAAAAAAAAAATAPv/AAAAAAAAAAATAPz/AAAAAAAAAAASAAMAAAAAAAAAAAATAAMAAAAAAAAAAAAUAPz/AAAAAAAAAAAVAPz/AAAAAAAAAAAWAPz/AAAAAAAAAAAXAPz/AAAAAAAAAAAYAPz/AAAAAAAAAAAZAPz/AAAAAAAAAAAaAPz/AAAAAAAAAAAaAP3/AAAAAAAAAAAaAP//AAAAAAAAAAAaAP7/AAAAAAAAAAAaAAAAAAAAAAAAAAAaAAEAAAAAAAAAAAAaAAIAAAAAAAAAAAAaAAMAAAAAAAAAAAAaAAQAAAAAAAAAAAATAAQAAAAAAAAAAAATAAUAAAAAAAAAAAATAAYAAAAAAAAAAAA=")
+tile_set = ExtResource("2_6v45j")
+
+[node name="OneWay" type="TileMapLayer" parent="." unique_id=100961064]
+modulate = Color(1, 1, 1, 0.2509804)
+tile_map_data = PackedByteArray("AAAYAAYAAAAAAAAAAAAZAAYAAAAAAAAAAAAaAAYAAAAAAAAAAAAbAAYAAAAAAAAAAAAcAAYAAAAAAAAAAAAdAAYAAAAAAAAAAAAYAPz/AAAAAAAAAAAZAPz/AAAAAAAAAAAaAPz/AAAAAAAAAAAbAPz/AAAAAAAAAAAcAPz/AAAAAAAAAAAdAPz/AAAAAAAAAAApAAMAAAAAAAAAAAAqAAMAAAAAAAAAAAArAAMAAAAAAAAAAAAsAAMAAAAAAAAAAAAtAAMAAAAAAAAAAAAuAAMAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_fsnos")
+
+[node name="Goal" parent="." unique_id=1741165136 instance=ExtResource("4_6nuwh")]
+position = Vector2(14841, 1667)
+rotation = 1.5707964
+scale = Vector2(1, 8)
+
+[node name="SpikeContainer" type="Node" parent="." unique_id=1373443220]
+
+[node name="Spike4" parent="SpikeContainer" unique_id=1704991930 instance=ExtResource("5_m2cpo")]
+position = Vector2(2173, 2692)
+
+[node name="Spike5" parent="SpikeContainer" unique_id=864503392 instance=ExtResource("5_m2cpo")]
+position = Vector2(2440, 2699)
+
+[node name="Spike6" parent="SpikeContainer" unique_id=1997192183 instance=ExtResource("5_m2cpo")]
+position = Vector2(7563, 1411)
+
+[node name="Spike7" parent="SpikeContainer" unique_id=252668334 instance=ExtResource("5_m2cpo")]
+position = Vector2(6263, -1143)
+
+[node name="Spike12" parent="SpikeContainer" unique_id=1798366721 instance=ExtResource("5_m2cpo")]
+position = Vector2(11136, 3208)
+
+[node name="Spike13" parent="SpikeContainer" unique_id=1058902919 instance=ExtResource("5_m2cpo")]
+position = Vector2(9609, -1143)
+
+[node name="Spike15" parent="SpikeContainer" unique_id=1098909634 instance=ExtResource("5_m2cpo")]
+position = Vector2(11374, 3208)
+
+[node name="Spike16" parent="SpikeContainer" unique_id=1968799442 instance=ExtResource("5_m2cpo")]
+position = Vector2(10851, 3208)
+
+[node name="Spike17" parent="SpikeContainer" unique_id=921503923 instance=ExtResource("5_m2cpo")]
+position = Vector2(10611, 3208)
+
+[node name="Spike18" parent="SpikeContainer" unique_id=787262391 instance=ExtResource("5_m2cpo")]
+position = Vector2(11892, 3209)
+
+[node name="Spike19" parent="SpikeContainer" unique_id=404290117 instance=ExtResource("5_m2cpo")]
+position = Vector2(11652, 3209)
+
+[node name="Spike20" parent="SpikeContainer" unique_id=593294784 instance=ExtResource("5_m2cpo")]
+position = Vector2(11914, 651)
+
+[node name="Spike21" parent="SpikeContainer" unique_id=766412654 instance=ExtResource("5_m2cpo")]
+position = Vector2(2689, 2694)
+
+[node name="Spike8" parent="SpikeContainer" unique_id=1266623803 instance=ExtResource("5_m2cpo")]
+position = Vector2(8059, 392)
+
+[node name="Spike9" parent="SpikeContainer" unique_id=1558634450 instance=ExtResource("5_m2cpo")]
+position = Vector2(6243, 3466)
+
+[node name="Spike14" parent="SpikeContainer" unique_id=2047610594 instance=ExtResource("5_m2cpo")]
+position = Vector2(14227, 907)
+
+[node name="Spike22" parent="SpikeContainer" unique_id=473612729 instance=ExtResource("5_m2cpo")]
+position = Vector2(14465, 907)
+
+[node name="Spike23" parent="SpikeContainer" unique_id=1656331619 instance=ExtResource("5_m2cpo")]
+position = Vector2(13942, 907)
+
+[node name="Spike10" parent="SpikeContainer" unique_id=495439654 instance=ExtResource("5_m2cpo")]
+position = Vector2(1550, 901)
+
+[node name="Spike11" parent="SpikeContainer" unique_id=1299538675 instance=ExtResource("5_m2cpo")]
+position = Vector2(1817, 908)
