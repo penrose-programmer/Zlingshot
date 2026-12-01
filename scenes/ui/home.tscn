@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://073rkx50qvy6"]
+
+[ext_resource type="Texture2D" uid="uid://2rad5qfa66q1" path="res://assets/home.png" id="1_cps5c"]
+
+[node name="Control" type="Control" unique_id=1954948942]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1373400714]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.057000004
+anchor_bottom = 0.1
+offset_right = 11.55999
+offset_bottom = 7.0
+texture_normal = ExtResource("1_cps5c")
