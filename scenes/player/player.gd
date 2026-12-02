@@ -29,7 +29,7 @@ const RESPAWN: String = "Respawn" # Death => Normal
 @export var gravity: float = 3000.0
 @export var bounce_strength: float = 0.9
 @export var normal_zoom: float = 0.15
-@export var launch_zoom: float = 0.17
+@export var launch_zoom: float = 0.18
 
 var cooldown_time: float = 0.0
 var launch_dir: Vector2 = Vector2.UP
@@ -75,7 +75,7 @@ func _init_state_machine():
 	hsm.set_active(true)
 
 func _process(delta: float) -> void:
-	camera.zoom = lerp(camera.zoom, Vector2.ONE * target_zoom, 0.05)
+	camera.zoom = lerp(camera.zoom, Vector2.ONE * target_zoom, 0.1)
 
 func default_update(delta: float):
 	velocity.y += gravity * delta
