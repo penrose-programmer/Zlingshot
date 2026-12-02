@@ -4,6 +4,7 @@
 
 [node name="AudioManager" type="Node" unique_id=821198587]
 
-[node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=350737245]
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1757926882]
 stream = ExtResource("1_u6vuv")
 autoplay = true
+bus = &"Music"

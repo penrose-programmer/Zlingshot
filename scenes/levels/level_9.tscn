@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://cccb8gfc08717" path="res://tileset/prototype_tilemap.svg" id="3_ltlq2"]
 [ext_resource type="PackedScene" uid="uid://cwuic51hus84l" path="res://goal.tscn" id="4_6nuwh"]
 [ext_resource type="PackedScene" uid="uid://5rxkrys0fgra" path="res://scenes/spike/spike.tscn" id="5_m2cpo"]
+[ext_resource type="Texture2D" uid="uid://dcsir44gkrd5r" path="res://assets/background.png" id="6_ltlq2"]
+[ext_resource type="Texture2D" uid="uid://cq3u3hh4ovifw" path="res://assets/particles.png" id="7_6nuwh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hldbq"]
 texture = ExtResource("3_ltlq2")
@@ -24,14 +26,6 @@ sources/0 = SubResource("TileSetAtlasSource_hldbq")
 size = Vector2(244, 914)
 
 [node name="Level9" type="Node2D" unique_id=1322564777]
-
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1608154812]
-offset_left = -33162.0
-offset_top = -26417.0
-offset_right = 56058.0
-offset_bottom = 50524.0
-stretch_mode = 1
-metadata/_edit_use_anchors_ = true
 
 [node name="Player" parent="." unique_id=1370682223 instance=ExtResource("1_sd2du")]
 
@@ -188,3 +182,26 @@ shape = SubResource("RectangleShape2D_sd2du")
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="moveupdown/Area2D" unique_id=1716039771]
 position = Vector2(17281, -168)
 shape = SubResource("RectangleShape2D_sd2du")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=257969931]
+layer = -4096
+follow_viewport_enabled = true
+
+[node name="Background" type="Parallax2D" parent="CanvasLayer" unique_id=496443316]
+z_index = -4096
+scroll_scale = Vector2(0, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Background" unique_id=2133746622]
+scale = Vector2(8, 8)
+texture = ExtResource("6_ltlq2")
+
+[node name="Particles" type="Parallax2D" parent="CanvasLayer" unique_id=410789890]
+z_index = -4096
+scroll_scale = Vector2(0.5, 0.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Particles" unique_id=455692834]
+scale = Vector2(8, 8)
+texture = ExtResource("7_6nuwh")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="CanvasLayer" unique_id=1739883919]
+color = Color(0.9, 0, 0.68999976, 1)

@@ -45,7 +45,7 @@ gravity = Vector3(0, 0, 0)
 scale_min = 0.25
 scale_max = 0.75
 scale_curve = SubResource("CurveTexture_0qle8")
-color = Color(0.7050769, 0.7656781, 0.94871086, 1)
+color = Color(1, 0.92066664, 0.32, 1)
 color_ramp = SubResource("GradientTexture1D_p20yd")
 hue_variation_min = -2.2351742e-08
 hue_variation_max = -2.2351742e-08
@@ -57,7 +57,7 @@ visible = false
 shape = SubResource("RectangleShape2D_vvh5c")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1895746569]
-modulate = Color(0.44705883, 0.5411765, 0.8745098, 1)
+modulate = Color(1, 0.8833333, 0, 1)
 texture = ExtResource("1_6k3qi")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=582497117]

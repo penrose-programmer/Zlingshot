@@ -6,7 +6,6 @@ const CREDITS_SCENE: PackedScene = preload("res://scenes/ui/credits_menu.tscn")
 
 const MAIN_TRANSITION: SceneTransition = preload("res://scenes/transition/main_transition.tres")
 const GAME_TRANSITION: SceneTransition = preload("res://scenes/transition/game_transition.tres")
-const MENU_TRANSITION: SceneTransition = preload("res://scenes/transition/menu_transition.tres")
 
 var world_layer: Node2D
 var ui_layer: CanvasLayer
@@ -91,12 +90,12 @@ func start_main_menu() -> void:
 	menu.credits_pressed.connect(show_credits_menu)
 
 func show_main_menu() -> void:
-	var menu: MainMenu = await change_scene(ui_layer, MENU_SCENE, MENU_TRANSITION, 0.0)
+	var menu: MainMenu = await change_scene(ui_layer, MENU_SCENE, MAIN_TRANSITION, 0.0)
 	menu.play_pressed.connect(show_level_select)
 	menu.credits_pressed.connect(show_credits_menu)
 
 func show_level_select() -> void:
-	var level_select_menu: LevelSelectMenu = await change_scene(ui_layer, LEVEL_SELECT_SCENE, MENU_TRANSITION, 0.0)
+	var level_select_menu: LevelSelectMenu = await change_scene(ui_layer, LEVEL_SELECT_SCENE, MAIN_TRANSITION, 0.0)
 	level_select_menu.level_button_pressed.connect(hide_level_select)
 	level_select_menu.return_pressed.connect(show_main_menu)
 
@@ -105,7 +104,7 @@ func hide_level_select(index: int) -> void:
 	start_game(index)
 
 func show_credits_menu() -> void:
-	var credits: CreditsMenu = await change_scene(ui_layer, CREDITS_SCENE, MENU_TRANSITION, 0.0)
+	var credits: CreditsMenu = await change_scene(ui_layer, CREDITS_SCENE, MAIN_TRANSITION, 0.0)
 	credits.return_pressed.connect(show_main_menu)
 
 func refresh_levels() -> void:

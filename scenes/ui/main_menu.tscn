@@ -4,13 +4,14 @@
 [ext_resource type="FontFile" uid="uid://xl16bo7y7yn4" path="res://assets/Outfit/static/Outfit-Black.ttf" id="2_m1kxf"]
 [ext_resource type="Texture2D" uid="uid://dcsir44gkrd5r" path="res://assets/background.png" id="2_x2yvf"]
 [ext_resource type="Theme" uid="uid://buvyinkjb47hh" path="res://assets/main_theme.tres" id="3_1g8jr"]
+[ext_resource type="Texture2D" uid="uid://cq3u3hh4ovifw" path="res://assets/particles.png" id="3_uhagc"]
 [ext_resource type="Texture2D" uid="uid://dy8r72lx4beka" path="res://assets/main_menu_asset.png" id="4_m1kxf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x2yvf"]
 bg_color = Color(0.029166674, 0, 0.05, 0.5019608)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uhagc"]
-bg_color = Color(0.023529412, 0, 0.050980393, 1)
+bg_color = Color(0.07058824, 0, 0.14901961, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_1g8jr"]
 font = ExtResource("2_m1kxf")
@@ -26,9 +27,18 @@ script = ExtResource("1_sl1te")
 play_button = NodePath("HBoxContainer/Panel/CenterContainer/VBoxContainer/VBoxContainer/Play")
 credits_button = NodePath("HBoxContainer/Panel/CenterContainer/VBoxContainer/VBoxContainer/Credits")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1459025994]
+[node name="Background" type="TextureRect" parent="." unique_id=1459025994]
 layout_mode = 2
 texture = ExtResource("2_x2yvf")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1497554470]
+repeat_size = Vector2(1920, 0)
+autoscroll = Vector2(25, 25)
+
+[node name="Particles" type="TextureRect" parent="Parallax2D" unique_id=667561621]
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("3_uhagc")
 
 [node name="Tint" type="Panel" parent="." unique_id=1504037211]
 layout_mode = 2

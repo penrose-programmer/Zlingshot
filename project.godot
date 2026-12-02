@@ -10,10 +10,14 @@ config_version=5
 
 [application]
 
-config/name="Slingshot"
+config/name="Zlingshot"
 run/main_scene="uid://crf18nsaecb7f"
 config/features=PackedStringArray("4.6", "Forward Plus")
-config/icon="uid://cir8mq8mtqe8l"
+config/icon="uid://c2wpwn817xmab"
+
+[audio]
+
+buses/default_bus_layout="uid://do5qkdwxkajfl"
 
 [autoload]
 

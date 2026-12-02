@@ -121,11 +121,11 @@ func launch_update(delta: float):
 func launch_exit():
 	mouse_end_pos = get_viewport().get_mouse_position()
 	launch_dir = (mouse_start_pos - mouse_end_pos).normalized()
-	launch_magnitude = (mouse_start_pos - get_viewport().get_mouse_position()).length() / 300
+	launch_magnitude = (mouse_start_pos - get_viewport().get_mouse_position()).length() / 256
 	
 	Engine.time_scale = 1.0
 	target_zoom = normal_zoom
-	velocity = launch_dir * launch_power
+	velocity = launch_dir * launch_power * clampf(launch_magnitude, 0.0, 1.0)
 	cooldown_bar.show()
 	launch_arrow.global_scale = Vector2.ZERO
 	launch_arrow.hide()
