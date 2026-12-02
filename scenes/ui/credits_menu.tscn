@@ -10,7 +10,7 @@ font = ExtResource("3_eju1t")
 font_size = 128
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0hdyb"]
-bg_color = Color(0.3137255, 0, 0.29411766, 1)
+bg_color = Color(0.07058824, 0, 0.14901961, 1)
 corner_radius_top_left = 32
 corner_radius_top_right = 32
 corner_radius_bottom_right = 32

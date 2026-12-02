@@ -5,6 +5,12 @@
 [ext_resource type="PackedScene" uid="uid://dia1berynth6c" path="res://scenes/player/player.tscn" id="3_ra442"]
 [ext_resource type="Texture2D" uid="uid://dcsir44gkrd5r" path="res://assets/background.png" id="4_l37oo"]
 [ext_resource type="Texture2D" uid="uid://cq3u3hh4ovifw" path="res://assets/particles.png" id="5_qpwj6"]
+[ext_resource type="FontFile" uid="uid://n231m6uqsq6x" path="res://demo/assets/fonts/junction_bold.otf" id="6_qpwj6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ibugp"]
+font = ExtResource("6_qpwj6")
+font_size = 256
+font_color = Color(1, 0, 0.7490196, 1)
 
 [node name="Level2" type="Node2D" unique_id=1322564777]
 
@@ -41,3 +47,17 @@ texture = ExtResource("5_qpwj6")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="CanvasLayer" unique_id=635577100]
 color = Color(0.9, 0, 0.68999976, 1)
+
+[node name="Level" type="Label" parent="." unique_id=1484070205]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -408.0
+offset_top = -1400.0
+offset_right = 408.0
+offset_bottom = -1144.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Level 2"
+label_settings = SubResource("LabelSettings_ibugp")
+horizontal_alignment = 1
