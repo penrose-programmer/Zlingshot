@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://bfgioyq2kc6o0" path="res://assets/Launch.wav" id="4_lvxji"]
 [ext_resource type="AudioStream" uid="uid://ddpfailgk3h6f" path="res://assets/Collide.wav" id="5_p47bc"]
 [ext_resource type="AudioStream" uid="uid://dswt0q7xijqa6" path="res://assets/Win.wav" id="6_75vfm"]
+[ext_resource type="Script" uid="uid://5dfvs1mcddnh" path="res://addons/trail_2d/trail_2d.gd" id="8_qek5x"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pyidc"]
 radius = 129.0155
@@ -26,6 +27,10 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 metadata/_snap_enabled = true
+
+[sub_resource type="Curve" id="Curve_qek5x"]
+_data = [Vector2(0, 1), 0.0, -0.13571422, 0, 0, Vector2(1, 0), -4.0068, 0.0, 0, 0]
+point_count = 2
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0owmy"]
 
@@ -98,6 +103,18 @@ fill_mode = 4
 texture_progress = SubResource("GradientTexture2D_yw30f")
 tint_under = Color(0, 0, 0, 1)
 
+[node name="Trail2D" type="Line2D" parent="." unique_id=501506768]
+z_index = -5
+width = 64.0
+width_curve = SubResource("Curve_qek5x")
+default_color = Color(1, 0.7416667, 0.5, 1)
+joint_mode = 2
+begin_cap_mode = 1
+end_cap_mode = 2
+script = ExtResource("8_qek5x")
+length = 20
+metadata/_custom_type_script = "uid://5dfvs1mcddnh"
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1731546626]
 texture = ExtResource("3_0owmy")
 
@@ -121,7 +138,7 @@ material = SubResource("ShaderMaterial_0owmy")
 position = Vector2(-2, -8)
 emitting = false
 amount = 30
-lifetime = 2.4899999999999998
+lifetime = 2.49
 one_shot = true
 speed_scale = 2.48
 explosiveness = 1.0

@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bikkugkq5f3xd"]
+
+[ext_resource type="Script" uid="uid://bysxmm5jfb580" path="res://scenes/ui/hud.gd" id="1_8qguk"]
+[ext_resource type="Theme" uid="uid://buvyinkjb47hh" path="res://assets/main_theme.tres" id="1_bo48s"]
+[ext_resource type="Texture2D" uid="uid://dauxc3vmocs5d" path="res://assets/arrow-rotate-right-solid-full.svg" id="2_8qguk"]
+[ext_resource type="Texture2D" uid="uid://gee3px4f12lv" path="res://assets/pause-solid-full.svg" id="3_136eg"]
+
+[node name="HUD" type="MarginContainer" unique_id=1055371682 node_paths=PackedStringArray("restart_button", "pause_button")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 64
+script = ExtResource("1_8qguk")
+restart_button = NodePath("VBoxContainer/HBoxContainer/Restart")
+pause_button = NodePath("VBoxContainer/HBoxContainer/Pause")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1867789389]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1088475193]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Restart" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1145713068]
+layout_mode = 2
+theme = ExtResource("1_bo48s")
+theme_override_constants/icon_max_width = 64
+icon = ExtResource("2_8qguk")
+
+[node name="Pause" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1335818801]
+layout_mode = 2
+theme = ExtResource("1_bo48s")
+theme_override_constants/icon_max_width = 64
+icon = ExtResource("3_136eg")

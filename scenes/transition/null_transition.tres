@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="MenuTransition" format=3 uid="uid://47x562ubkqn3"]
+
+[ext_resource type="Script" uid="uid://c65ahjm7erpuc" path="res://scenes/transition/menu_transition.gd" id="1_1fdjo"]
+
+[resource]
+script = ExtResource("1_1fdjo")
+duration = 0.0
+metadata/_custom_type_script = "uid://c65ahjm7erpuc"

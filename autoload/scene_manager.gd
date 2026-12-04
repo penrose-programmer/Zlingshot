@@ -3,12 +3,15 @@ extends Node
 const MENU_SCENE: PackedScene = preload("res://scenes/ui/main_menu.tscn")
 const LEVEL_SELECT_SCENE: PackedScene = preload("res://scenes/ui/level_select_menu.tscn")
 const CREDITS_SCENE: PackedScene = preload("res://scenes/ui/credits_menu.tscn")
+const HUD_SCENE: PackedScene = preload("res://scenes/ui/hud.tscn")
 
 const MAIN_TRANSITION: SceneTransition = preload("res://scenes/transition/main_transition.tres")
 const GAME_TRANSITION: SceneTransition = preload("res://scenes/transition/game_transition.tres")
+const NULL_TRANSITION: SceneTransition = preload("res://scenes/transition/null_transition.tres")
 
 var world_layer: Node2D
-var ui_layer: CanvasLayer
+var menu_layer: CanvasLayer
+var hud_layer: CanvasLayer
 var transition_rect: ColorRect
 
 const LEVELS_DIR: String = "res://scenes/levels/"
@@ -24,9 +27,10 @@ func _ready():
 	GameManager.player_death.connect(restart_level)
 	refresh_levels()
 
-func register(p_world: Node2D, p_ui: CanvasLayer, p_transition: ColorRect) -> void:
+func register(p_world: Node2D, p_menu: CanvasLayer, p_hud: CanvasLayer, p_transition: ColorRect) -> void:
 	world_layer = p_world
-	ui_layer = p_ui
+	menu_layer = p_menu
+	hud_layer = p_hud
 	transition_rect = p_transition
 
 func clear_scene(container: Node) -> void:
@@ -85,26 +89,26 @@ func change_scene(container: Node, scene: PackedScene, transition: SceneTransiti
 	return current_scene
 
 func start_main_menu() -> void:
-	var menu: MainMenu = await change_scene(ui_layer, MENU_SCENE, MAIN_TRANSITION, 0.0)
+	var menu: MainMenu = await change_scene(menu_layer, MENU_SCENE, MAIN_TRANSITION, 0.0)
 	menu.play_pressed.connect(show_level_select)
 	menu.credits_pressed.connect(show_credits_menu)
 
 func show_main_menu() -> void:
-	var menu: MainMenu = await change_scene(ui_layer, MENU_SCENE, MAIN_TRANSITION, 0.0)
+	var menu: MainMenu = await change_scene(menu_layer, MENU_SCENE, MAIN_TRANSITION, 0.0)
 	menu.play_pressed.connect(show_level_select)
 	menu.credits_pressed.connect(show_credits_menu)
 
 func show_level_select() -> void:
-	var level_select_menu: LevelSelectMenu = await change_scene(ui_layer, LEVEL_SELECT_SCENE, MAIN_TRANSITION, 0.0)
+	var level_select_menu: LevelSelectMenu = await change_scene(menu_layer, LEVEL_SELECT_SCENE, MAIN_TRANSITION, 0.0)
 	level_select_menu.level_button_pressed.connect(hide_level_select)
 	level_select_menu.return_pressed.connect(show_main_menu)
 
 func hide_level_select(index: int) -> void:
-	await hide_scene(ui_layer, MAIN_TRANSITION)
+	await hide_scene(menu_layer, MAIN_TRANSITION)
 	start_game(index)
 
 func show_credits_menu() -> void:
-	var credits: CreditsMenu = await change_scene(ui_layer, CREDITS_SCENE, MAIN_TRANSITION, 0.0)
+	var credits: CreditsMenu = await change_scene(menu_layer, CREDITS_SCENE, MAIN_TRANSITION, 0.0)
 	credits.return_pressed.connect(show_main_menu)
 
 func refresh_levels() -> void:
@@ -122,6 +126,9 @@ func refresh_levels() -> void:
 func start_game(index: int) -> void:
 	if index > levels.size() - 1:
 		return
+	var hud: HUD = await show_scene(hud_layer, HUD_SCENE, NULL_TRANSITION)
+	hud.restart_pressed.connect(restart_level)
+	
 	await show_scene(world_layer, load(levels[index]), MAIN_TRANSITION)
 	current_index = index
 

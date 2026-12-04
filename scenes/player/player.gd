@@ -77,6 +77,11 @@ func _init_state_machine():
 func _process(delta: float) -> void:
 	camera.zoom = lerp(camera.zoom, Vector2.ONE * target_zoom, 0.1)
 
+func _unhandled_input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("launch") && cooldown_time <= 0:
+		hsm.dispatch(LAUNCH)
+		cooldown_time = cooldown_duration
+
 func default_update(delta: float):
 	velocity.y += gravity * delta
 	var collision = move_and_collide(velocity * delta)
@@ -85,10 +90,6 @@ func default_update(delta: float):
 	
 	cooldown_time -= delta
 	cooldown_bar.value = cooldown_time / cooldown_duration
-	
-	if Input.is_action_just_pressed("launch") && cooldown_time <= 0:
-		hsm.dispatch(LAUNCH)
-		cooldown_time = cooldown_duration
 
 func launch_enter():
 	Engine.time_scale = 0.25
@@ -105,7 +106,6 @@ func launch_update(delta: float):
 	var collision = move_and_collide(velocity * delta)
 	if collision:
 		velocity = velocity.bounce(collision.get_normal()) * bounce_strength
-	move_and_slide()
 	
 	launch_dir = (mouse_start_pos - get_viewport().get_mouse_position()).normalized()
 	launch_anchor.look_at(global_position + launch_dir)

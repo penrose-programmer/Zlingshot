@@ -37,7 +37,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg", "res://addons/itch_uploader/plugin.cfg")
+enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg", "res://addons/itch_uploader/plugin.cfg", "res://addons/trail_2d/plugin.cfg")
 
 [input]
 
@@ -58,4 +58,4 @@ itch_page_url="https://penrose-programmer.itch.io/zlingshot"
 [rendering]
 
 rendering_device/driver.windows="d3d12"
-environment/defaults/default_clear_color=Color(0, 0, 0.15294118, 1)
+environment/defaults/default_clear_color=Color(0, 0, 0, 1)

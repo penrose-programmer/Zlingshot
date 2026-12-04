@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://hqukgcykdupw"]
 
 [ext_resource type="Script" uid="uid://igp728cvikyp" path="res://scenes/ui/level_select_menu.gd" id="1_nwrh7"]
+[ext_resource type="Texture2D" uid="uid://dcsir44gkrd5r" path="res://assets/background.png" id="2_o7wlu"]
 [ext_resource type="FontFile" uid="uid://xl16bo7y7yn4" path="res://assets/Outfit/static/Outfit-Black.ttf" id="2_qfmgl"]
 [ext_resource type="Theme" uid="uid://buvyinkjb47hh" path="res://assets/main_theme.tres" id="3_jr33h"]
+[ext_resource type="Texture2D" uid="uid://cq3u3hh4ovifw" path="res://assets/particles.png" id="3_uxbjq"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_nwrh7"]
 font = ExtResource("2_qfmgl")
@@ -14,10 +16,25 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_top = 64
 script = ExtResource("1_nwrh7")
 return_button = NodePath("HBoxContainer/VBoxContainer/VBoxContainer/Return")
 level_grid = NodePath("HBoxContainer/VBoxContainer/VBoxContainer/LevelGrid")
+
+[node name="Background" type="TextureRect" parent="." unique_id=934820161]
+layout_mode = 2
+texture = ExtResource("2_o7wlu")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=850680728]
+repeat_size = Vector2(1920, 0)
+autoscroll = Vector2(25, 25)
+
+[node name="Particles" type="TextureRect" parent="Parallax2D" unique_id=514284939]
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("3_uxbjq")
+
+[node name="Tint" type="Panel" parent="." unique_id=1257517949]
+layout_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=552291752]
 layout_mode = 2
@@ -26,6 +43,7 @@ alignment = 1
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1773982091]
 layout_mode = 2
 theme_override_constants/separation = 128
+alignment = 1
 
 [node name="Title" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=1798332290]
 layout_mode = 2
