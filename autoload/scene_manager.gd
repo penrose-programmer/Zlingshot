@@ -89,6 +89,8 @@ func change_scene(container: Node, scene: PackedScene, transition: SceneTransiti
 	return current_scene
 
 func start_main_menu() -> void:
+	await hide_scene(world_layer, MAIN_TRANSITION)
+	await hide_scene(hud_layer, MAIN_TRANSITION)
 	var menu: MainMenu = await change_scene(menu_layer, MENU_SCENE, MAIN_TRANSITION, 0.0)
 	menu.play_pressed.connect(show_level_select)
 	menu.credits_pressed.connect(show_credits_menu)
@@ -125,9 +127,10 @@ func refresh_levels() -> void:
 
 func start_game(index: int) -> void:
 	if index > levels.size() - 1:
-		return
+		start_main_menu()
 	var hud: HUD = await show_scene(hud_layer, HUD_SCENE, NULL_TRANSITION)
 	hud.restart_pressed.connect(restart_level)
+	hud.home_pressed.connect(start_main_menu)
 	
 	await show_scene(world_layer, load(levels[index]), MAIN_TRANSITION)
 	current_index = index

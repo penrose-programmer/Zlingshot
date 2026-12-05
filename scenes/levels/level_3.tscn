@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dcsir44gkrd5r" path="res://assets/background.png" id="5_ftfob"]
 [ext_resource type="Texture2D" uid="uid://cq3u3hh4ovifw" path="res://assets/particles.png" id="6_fkk1g"]
 [ext_resource type="FontFile" uid="uid://n231m6uqsq6x" path="res://demo/assets/fonts/junction_bold.otf" id="7_fkk1g"]
+[ext_resource type="FontFile" uid="uid://cmuet6pok5xih" path="res://assets/Inconsolata/static/Inconsolata-Regular.ttf" id="8_ugcn1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fmg3e"]
 texture = ExtResource("3_0qepi")
@@ -24,6 +25,10 @@ sources/0 = SubResource("TileSetAtlasSource_fmg3e")
 font = ExtResource("7_fkk1g")
 font_size = 256
 font_color = Color(1, 0, 0.7490196, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_pimnq"]
+font = ExtResource("8_ugcn1")
+font_size = 150
 
 [node name="Level3" type="Node2D" unique_id=1322564777]
 
@@ -79,3 +84,18 @@ grow_horizontal = 2
 text = "Level 3"
 label_settings = SubResource("LabelSettings_ugcn1")
 horizontal_alignment = 1
+
+[node name="OneWayInstruction" type="Label" parent="." unique_id=1930836153]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 5312.0
+offset_top = -1152.0
+offset_right = 7637.0
+offset_bottom = -637.0
+grow_horizontal = 2
+text = "You can only pass through these
+from below!"
+label_settings = SubResource("LabelSettings_pimnq")
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2wpwn817xmab"
-path="res://.godot/imported/player_sprite.png-a3952e8e3f763fc9ba912798959301c4.ctex"
+uid="uid://ci26x52lnp4am"
+path="res://.godot/imported/house-solid-full.svg-ec41378f7a877c3c0e50d6c79264f2c5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/player_sprite.png"
-dest_files=["res://.godot/imported/player_sprite.png-a3952e8e3f763fc9ba912798959301c4.ctex"]
+source_file="res://assets/house-solid-full.svg"
+dest_files=["res://.godot/imported/house-solid-full.svg-ec41378f7a877c3c0e50d6c79264f2c5.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

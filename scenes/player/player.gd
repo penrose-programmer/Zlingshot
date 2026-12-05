@@ -14,6 +14,7 @@ const RESPAWN: String = "Respawn" # Death => Normal
 
 @export_category("Nodes")
 @export var hitbox: Area2D
+@export var visuals: Node2D
 @export var launch_anchor: Node2D
 @export var launch_arrow: Sprite2D
 @export var cooldown_bar: TextureProgressBar
@@ -22,6 +23,7 @@ const RESPAWN: String = "Respawn" # Death => Normal
 @export var collide_sfx: AudioStreamPlayer2D
 @export var win_sfx: AudioStreamPlayer2D
 @export var camera: Camera2D
+@export var death_particles: GPUParticles2D
 
 @export_category("Params")
 @export var launch_power: float = 3000.0
@@ -62,6 +64,7 @@ func _init_state_machine():
 	hsm.add_child(launch_state)
 	
 	death_state = LimboState.new()
+	death_state.call_on_enter(death_enter)
 	hsm.add_child(death_state)
 	
 	hsm.add_transition(default_state, launch_state, LAUNCH)
@@ -131,6 +134,15 @@ func launch_exit():
 	launch_arrow.hide()
 	release_sfx.play()
 
+func death_enter() -> void:
+	Engine.time_scale = 1.0
+	death_particles.restart()
+	visuals.hide()
+	
+	await get_tree().create_timer(0.5).timeout
+	
+	GameManager.player_death.emit()
+
 func on_hitbox_body_entered(body: Node2D):
 	if body.is_in_group("goal"):
 		GameManager.level_complete.emit()
@@ -140,4 +152,4 @@ func on_hitbox_body_entered(body: Node2D):
 
 func on_hitbox_area_entered(area: Area2D):
 	if area.is_in_group("hazard"):
-		GameManager.player_death.emit()
+		hsm.dispatch(DEATH)

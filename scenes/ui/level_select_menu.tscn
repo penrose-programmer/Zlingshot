@@ -59,7 +59,7 @@ theme_override_constants/separation = 64
 layout_mode = 2
 theme_override_constants/h_separation = 32
 theme_override_constants/v_separation = 32
-columns = 5
+columns = 3
 
 [node name="1" type="Button" parent="HBoxContainer/VBoxContainer/VBoxContainer/LevelGrid" unique_id=1801904522]
 custom_minimum_size = Vector2(128, 128)
@@ -149,66 +149,6 @@ size_flags_vertical = 3
 theme = ExtResource("3_jr33h")
 theme_override_font_sizes/font_size = 64
 text = "9"
-metadata/_edit_use_anchors_ = true
-
-[node name="10" type="Button" parent="HBoxContainer/VBoxContainer/VBoxContainer/LevelGrid" unique_id=2017434403]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme = ExtResource("3_jr33h")
-theme_override_font_sizes/font_size = 64
-text = "10"
-metadata/_edit_use_anchors_ = true
-
-[node name="11" type="Button" parent="HBoxContainer/VBoxContainer/VBoxContainer/LevelGrid" unique_id=1029069976]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme = ExtResource("3_jr33h")
-theme_override_font_sizes/font_size = 64
-text = "11"
-metadata/_edit_use_anchors_ = true
-
-[node name="12" type="Button" parent="HBoxContainer/VBoxContainer/VBoxContainer/LevelGrid" unique_id=1895606894]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme = ExtResource("3_jr33h")
-theme_override_font_sizes/font_size = 64
-text = "12"
-metadata/_edit_use_anchors_ = true
-
-[node name="13" type="Button" parent="HBoxContainer/VBoxContainer/VBoxContainer/LevelGrid" unique_id=282098209]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme = ExtResource("3_jr33h")
-theme_override_font_sizes/font_size = 64
-text = "13"
-metadata/_edit_use_anchors_ = true
-
-[node name="14" type="Button" parent="HBoxContainer/VBoxContainer/VBoxContainer/LevelGrid" unique_id=846573482]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme = ExtResource("3_jr33h")
-theme_override_font_sizes/font_size = 64
-text = "14"
-metadata/_edit_use_anchors_ = true
-
-[node name="15" type="Button" parent="HBoxContainer/VBoxContainer/VBoxContainer/LevelGrid" unique_id=1554987509]
-custom_minimum_size = Vector2(128, 128)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme = ExtResource("3_jr33h")
-theme_override_font_sizes/font_size = 64
-text = "15"
 metadata/_edit_use_anchors_ = true
 
 [node name="Return" type="Button" parent="HBoxContainer/VBoxContainer/VBoxContainer" unique_id=1470354676]

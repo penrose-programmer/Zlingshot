@@ -7,11 +7,16 @@
 [ext_resource type="Texture2D" uid="uid://dcsir44gkrd5r" path="res://assets/background.png" id="5_rej77"]
 [ext_resource type="Texture2D" uid="uid://cq3u3hh4ovifw" path="res://assets/particles.png" id="6_5vn0v"]
 [ext_resource type="FontFile" uid="uid://n231m6uqsq6x" path="res://demo/assets/fonts/junction_bold.otf" id="7_5vn0v"]
+[ext_resource type="FontFile" uid="uid://cmuet6pok5xih" path="res://assets/Inconsolata/static/Inconsolata-Regular.ttf" id="8_ts8eg"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ts8eg"]
 font = ExtResource("7_5vn0v")
 font_size = 256
 font_color = Color(1, 0, 0.7490196, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_um320"]
+font = ExtResource("8_ts8eg")
+font_size = 150
 
 [node name="Level4" type="Node2D" unique_id=1322564777]
 
@@ -88,3 +93,17 @@ grow_vertical = 2
 text = "Level 4"
 label_settings = SubResource("LabelSettings_ts8eg")
 horizontal_alignment = 1
+
+[node name="OneWayInstruction" type="Label" parent="." unique_id=801118603]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 635.0
+offset_top = 1226.0
+offset_right = 2960.0
+offset_bottom = 1741.0
+grow_horizontal = 2
+text = "Don't touch 'em!"
+label_settings = SubResource("LabelSettings_um320")
+horizontal_alignment = 1
+vertical_alignment = 1

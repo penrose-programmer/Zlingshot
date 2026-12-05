@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://2rad5qfa66q1"
-path="res://.godot/imported/home.png-febba487c00416088fddda501ff33536.ctex"
+uid="uid://btqa47n0tcgpx"
+path="res://.godot/imported/zlingshot_cover.png-85fc55eabcf9426d7624f133904f5c60.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/home.png"
-dest_files=["res://.godot/imported/home.png-febba487c00416088fddda501ff33536.ctex"]
+source_file="res://assets/zlingshot_cover.png"
+dest_files=["res://.godot/imported/zlingshot_cover.png-85fc55eabcf9426d7624f133904f5c60.ctex"]
 
 [params]
 

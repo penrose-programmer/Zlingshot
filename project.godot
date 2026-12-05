@@ -15,7 +15,7 @@ run/main_scene="uid://crf18nsaecb7f"
 config/features=PackedStringArray("4.6", "Forward Plus")
 boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/image="uid://dj7u6y3drbfq7"
-config/icon="uid://c2wpwn817xmab"
+config/icon="uid://brfdkbbpfmkwg"
 
 [audio]
 
